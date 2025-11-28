@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bookmark Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light">
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Bookmark Manager</h1>
+        <p class="subtitle">Quickly save and organize your favorite links.</p>
+      </div>
+      <div class="header-controls">
+        <button id="themeToggle" class="btn secondary-btn" type="button">
+          🌙 Dark Mode
+        </button>
+        <div class="view-toggle" aria-label="View mode">
+          <button id="cardsViewBtn" class="btn icon-btn active" type="button" title="Cards view">
+            ⬛
+          </button>
+          <button id="listViewBtn" class="btn icon-btn" type="button" title="List view">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Add Bookmark</h2>
+        <p class="section-hint">
+          Enter a title and a URL starting with <code>http://</code> or <code>https://</code>.
+        </p>
+        <form id="bookmarkForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="title">Title <span class="required">*</span></label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder=""
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="url">URL <span class="required">*</span></label>
+              <input
+                type="url"
+                id="url"
+                name="url"
+                placeholder="https://example.com"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div id="errorMessage" class="error-message" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary-btn">Add Bookmark</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Bookmarks</h2>
+            <p class="section-hint">Click “Open” or the URL to visit a site in a new tab.</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="favorite-dot"></span> Favorite</span>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          No bookmarks yet. Add your first one above!
+        </div>
+
+        <div id="bookmarksContainer" class="bookmarks cards" aria-live="polite">
+         
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>
+        Bookmark Manager &copy; <span id="year"></span> GHADY NAZHA· 
+      </small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
